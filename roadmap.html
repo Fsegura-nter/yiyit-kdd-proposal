@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoja de Ruta y ROI — KDD para Yiyit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0f172a;--navy-mid:#1e293b;
+      --blue:#3b82f6;--blue-light:#60a5fa;--purple:#8b5cf6;
+      --emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;
+      --slate:#f8fafc;--text-dark:#1e293b;--text-mid:#475569;
+      --text-light:#94a3b8;--white:#ffffff;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text-dark);background:var(--white);-webkit-font-smoothing:antialiased}
+    nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-size:.9rem;font-weight:600;color:var(--white);letter-spacing:-.01em;text-decoration:none}
+    .nav-brand span{color:var(--blue)}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--white);font-weight:600}
+    @media(max-width:768px){.nav-links{display:none}}
+    section{padding:6rem 2rem}
+    .container{max-width:1100px;margin:0 auto}
+    .section-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem}
+    h2{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
+    h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+    p{color:var(--text-mid);line-height:1.75}
+    .lead{font-size:1.05rem;max-width:64ch;margin-bottom:2.5rem;color:var(--text-mid)}
+    .dark-section{background:var(--navy);color:var(--white)}
+    .dark-section p{color:rgba(255,255,255,.6)}
+    .dark-section .lead{color:rgba(255,255,255,.6)}
+    .dark-section h2,.dark-section h3{color:var(--white)}
+    .dark-section strong{color:var(--white)}
+    /* ALREADY BUILT */
+    .built-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-top:1.5rem}
+    .built-chip{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:1rem 1.25rem}
+    .built-chip .built-title{font-size:.85rem;font-weight:700;color:#34d399;margin-bottom:.25rem}
+    .built-chip .built-desc{font-size:.75rem;color:rgba(255,255,255,.45)}
+    /* ROADMAP */
+    .roadmap{position:relative;padding-left:2.5rem}
+    .roadmap::before{content:'';position:absolute;left:.75rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(to bottom,var(--blue),var(--purple));border-radius:2px}
+    .rm-item{position:relative;margin-bottom:2.5rem}
+    .rm-item::before{content:'';position:absolute;left:-1.9rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+    .rm-phase{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:.4rem}
+    .rm-title{font-size:1.05rem;font-weight:700;color:var(--text-dark);margin-bottom:.4rem}
+    .rm-desc{font-size:.85rem;color:var(--text-mid);line-height:1.6}
+    .rm-time{display:inline-block;margin-top:.5rem;background:rgba(59,130,246,.08);color:var(--blue);font-size:.72rem;font-weight:600;padding:.2rem .7rem;border-radius:99px;border:1px solid rgba(59,130,246,.15)}
+    .rm-tag{display:inline-block;margin:.25rem .25rem 0 0;background:rgba(0,0,0,.04);color:var(--text-mid);font-size:.72rem;padding:.2rem .6rem;border-radius:6px;border:1px solid #e2e8f0}
+    /* ROI TABLE */
+    .roi-table{width:100%;border-collapse:collapse;margin-top:1.5rem}
+    .roi-table th{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);padding:.75rem 1rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+    .roi-table td{font-size:.875rem;color:rgba(255,255,255,.65);padding:.9rem 1rem;border-bottom:1px solid rgba(255,255,255,.05)}
+    .roi-table tr.total td{color:var(--white);font-weight:700;border-top:2px solid rgba(255,255,255,.15);border-bottom:none}
+    .roi-highlight{color:var(--emerald)!important;font-weight:600!important}
+    /* MISC */
+    .divider{border:none;border-top:1px solid #e2e8f0;margin:2.5rem 0}
+    .divider-dark{border:none;border-top:1px solid rgba(255,255,255,.08);margin:2.5rem 0}
+    .btn{display:inline-block;padding:.75rem 2rem;border-radius:10px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s}
+    .btn-primary{background:var(--blue);color:var(--white)}
+    .btn-primary:hover{background:#2563eb;transform:translateY(-1px)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);background:transparent}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.4);color:var(--white)}
+    footer{background:var(--navy);color:rgba(255,255,255,.3);text-align:center;padding:3rem 2rem;font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+    .page-nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:2rem;background:var(--navy);border-top:1px solid rgba(255,255,255,.06)}
+    .page-nav-bottom a{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+    .page-nav-bottom a:hover{color:var(--white)}
+    /* PAGE HERO */
+    .page-hero{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(16,185,129,.1) 0%,transparent 70%);pointer-events:none}
+    .hero-tag{display:inline-block;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#34d399;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:99px;margin-bottom:1.25rem}
+    .page-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-.03em;color:var(--white);max-width:22ch;margin:.5rem auto .75rem}
+    .page-hero .sub{color:rgba(255,255,255,.5);max-width:56ch;margin:0 auto;font-size:.95rem;line-height:1.7}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Yiyit <span>×</span> KDD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="methodology.html">KDD</a></li>
+    <li><a href="agents.html">Agentes</a></li>
+    <li><a href="analysis.html">Análisis</a></li>
+    <li><a href="roadmap.html" class="active">Hoja de ruta</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-tag">Plan + ROI</div>
+  <h1>De cero a L4 en 8 semanas</h1>
+  <p class="sub">No es un proyecto de documentación. Es una inversión en velocidad de desarrollo y reducción de errores, con retorno estimado en menos de 2 sprints.</p>
+</div>
+
+<!-- ALREADY BUILT -->
+<section class="dark-section" style="padding:5rem 2rem;">
+  <div class="container">
+    <span class="section-label" style="color:#34d399;">Lo que ya existe</span>
+    <h2>No es una propuesta de construir.<br>Es una propuesta de activar.</h2>
+    <p class="lead">La infraestructura de agentes ya existe y está operativa en Yiyit. El toolkit de KDD ya está disponible como plugin de Claude Code. Lo que falta es la capa de conocimiento: los specs del dominio.</p>
+
+    <div class="built-grid">
+      <div class="built-chip">
+        <div class="built-title">Pipeline completo</div>
+        <div class="built-desc">8 agentes especializados, orquestados por parse-request</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">kdd-toolkit</div>
+        <div class="built-desc">Plugin de Claude Code con 7 slash commands y 1 agente conversacional</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">/kdd:spec-create</div>
+        <div class="built-desc">Crea specs desde lenguaje natural en segundos</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">/kdd:spec-validate</div>
+        <div class="built-desc">Valida integridad del grafo de conocimiento en CI</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">/kdd:spec-impact</div>
+        <div class="built-desc">Analiza qué tareas activas se ven afectadas por un cambio de spec</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">/kdd:spec-activate</div>
+        <div class="built-desc">Genera el contexto óptimo para una tarea concreta</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">/kdd:spec-context</div>
+        <div class="built-desc">Encuentra los specs relevantes para una descripción de tarea</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">/kdd:spec-consolidate</div>
+        <div class="built-desc">Post-feature: extrae conocimiento, actualiza specs, genera ADRs</div>
+      </div>
+      <div class="built-chip">
+        <div class="built-title">spec-graph CLI</div>
+        <div class="built-desc">Grafo de conocimiento, visualización D3.js, análisis de impacto</div>
+      </div>
+    </div>
+
+    <blockquote style="border-left:3px solid var(--emerald);padding-left:1.25rem;margin:2.5rem 0;font-style:italic;color:rgba(255,255,255,.55);">
+      "Los agentes de Yiyit ya orquestan el desarrollo. KDD les da el mapa del dominio para que no tengan que adivinarlo."
+    </blockquote>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="padding:6rem 2rem;">
+  <div class="container">
+    <span class="section-label">Plan de Adopción</span>
+    <h2>4 fases, 8 semanas,<br>valor entregado en cada una</h2>
+    <p class="lead">KDD está diseñado para adoptarse de forma incremental. No hay punto de no retorno ni "big bang". Se empieza con los módulos que más bugs generan.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <div class="roadmap">
+        <div class="rm-item">
+          <div class="rm-phase">Semana 1–2 · Fase 1</div>
+          <div class="rm-title">Captura de conocimiento crítico</div>
+          <div class="rm-desc">Identificar los 3–5 módulos con más incidencias o preguntas recurrentes del equipo. Escribir los primeros specs con <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-size:.8rem;">/kdd:spec-create</code>. Prioridad: ADRs de decisiones ya tomadas + DOM specs del Career Plan.</div>
+          <div class="rm-time">~40h total (part-time)</div>
+          <div style="margin-top:.75rem;">
+            <span class="rm-tag">DOM-CAREER-PLAN-001</span>
+            <span class="rm-tag">DOM-PERMISSIONS-001</span>
+            <span class="rm-tag">ADR-EMPLOYEE-V2</span>
+            <span class="rm-tag">ADR-EVALUATION-SPLIT</span>
+          </div>
+        </div>
+
+        <div class="rm-item">
+          <div class="rm-phase">Semana 3–4 · Fase 2</div>
+          <div class="rm-title">Specs de módulos activos</div>
+          <div class="rm-desc">Feature specs para los 5 módulos de mayor actividad: career-plan, evaluation-management, absences, recruiting, formation. Cada spec se escribe al tocar el módulo — no como trabajo extra separado.</div>
+          <div class="rm-time">~30h total (paralelo al desarrollo)</div>
+          <div style="margin-top:.75rem;">
+            <span class="rm-tag">FEAT-CAREER-PLAN-001</span>
+            <span class="rm-tag">FEAT-EVALUATION-001</span>
+            <span class="rm-tag">ARCH-API-001</span>
+            <span class="rm-tag">ARCH-SECURITY-001</span>
+          </div>
+        </div>
+
+        <div class="rm-item">
+          <div class="rm-phase">Semana 4 · Fase 3</div>
+          <div class="rm-title">Validación en CI</div>
+          <div class="rm-desc"><code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-size:.8rem;">spec-graph validate</code> en el pipeline de GitLab. Cualquier PR que rompa la integridad del grafo de conocimiento falla automáticamente antes del merge.</div>
+          <div class="rm-time">~4h de configuración</div>
+        </div>
+
+        <div class="rm-item">
+          <div class="rm-phase">Semana 5–8 · Fase 4</div>
+          <div class="rm-title">Activación de agentes</div>
+          <div class="rm-desc">Los WRK-SPEC de nuevas features declaran <code style="background:#f1f5f9;padding:.1rem .3rem;border-radius:4px;font-size:.8rem;">activates: [DOM-..., ARCH-...]</code>. Clara, Arco, Forge y Pixel reciben los specs como contexto antes de analizar cualquier PRD. El conocimiento acumulado mejora cada feature nueva.</div>
+          <div class="rm-time">Integrado en el flujo existente</div>
+        </div>
+      </div>
+
+      <!-- Adoption levels -->
+      <div>
+        <p style="font-size:.82rem;font-weight:700;color:var(--text-dark);margin-bottom:1.25rem;">Niveles de adopción KDD</p>
+        <div style="display:flex;flex-direction:column;gap:.75rem;">
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:1rem 1.25rem;">
+            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#15803d;margin-bottom:.3rem;">L1 · Document <span style="font-weight:400;color:#16a34a;">— Semana 1</span></div>
+            <p style="font-size:.82rem;color:#166534;">Markdown + YAML en Git. Valor inmediato: el conocimiento está escrito, versionado y buscable por el equipo y los agentes.</p>
+          </div>
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1rem 1.25rem;">
+            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#1d4ed8;margin-bottom:.3rem;">L2 · Validate <span style="font-weight:400;color:#2563eb;">— Semana 4</span></div>
+            <p style="font-size:.82rem;color:#1e40af;">spec-graph en CI. Las inconsistencias entre specs se detectan antes del merge, no en producción.</p>
+          </div>
+          <div style="background:#faf5ff;border:1px solid #ddd6fe;border-radius:12px;padding:1rem 1.25rem;">
+            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#7c3aed;margin-bottom:.3rem;">L4 · Generate <span style="font-weight:400;color:#7c3aed;">— Semana 8</span></div>
+            <p style="font-size:.82rem;color:#4c1d95;">Los agentes Clara, Arco, Forge y Pixel consumen specs como contexto. Código correcto desde la primera generación.</p>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;">
+            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--text-light);margin-bottom:.3rem;">L3 + L5 · Futuros</div>
+            <p style="font-size:.82rem;color:var(--text-light);">Generación automática de boilerplate y orquestación autónoma. Fuera del scope inicial de esta propuesta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="dark-section" id="roi" style="padding:6rem 2rem;">
+  <div class="container">
+    <span class="section-label" style="color:#34d399;">El Caso de Negocio</span>
+    <h2>¿Cuánto vale documentar<br>el conocimiento del equipo?</h2>
+    <p class="lead">KDD no es un proyecto de documentación. Es una inversión en velocidad de desarrollo y reducción de errores.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <div>
+        <h3 style="margin-bottom:1rem;">Coste del estado actual</h3>
+        <table class="roi-table">
+          <thead>
+            <tr>
+              <th>Situación</th><th>Tiempo perdido</th><th>Frecuencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dev reconstruye contexto de módulo desconocido</td>
+              <td>1,5–3h</td><td>Por tarea</td>
+            </tr>
+            <tr>
+              <td>Bug por regla de negocio no documentada</td>
+              <td>3–8h fix + review</td><td>~2/sprint</td>
+            </tr>
+            <tr>
+              <td>Onboarding a nuevo módulo</td>
+              <td>2–5 días</td><td>Por dev nuevo</td>
+            </tr>
+            <tr>
+              <td>Reuniones de "¿cómo funciona X?"</td>
+              <td>30–90 min</td><td>Semanal</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.2);border-radius:12px;padding:1.25rem;margin-top:1.5rem;">
+          <p style="font-size:.82rem;color:#fb7185;font-weight:600;margin-bottom:.4rem;">Estimación conservadora</p>
+          <p style="font-size:.85rem;">Con 20 tareas/sprint y 2h de contexto perdido por tarea: <strong>40h/sprint</strong> en trabajo no facturable. A un coste medio de 40€/h: <strong style="color:#fb7185;">1.600€/sprint</strong> en tiempo desperdiciado.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:1rem;">Inversión y retorno</h3>
+        <table class="roi-table">
+          <thead>
+            <tr>
+              <th>Fase</th><th>Inversión</th><th>Beneficio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fase 1: Specs críticos</td>
+              <td>~40h</td>
+              <td>-70% tiempo de contexto en módulos cubiertos</td>
+            </tr>
+            <tr>
+              <td>Fase 2: Specs de módulos</td>
+              <td>~30h (paralelo)</td>
+              <td>Agentes generan código sin bugs de dominio</td>
+            </tr>
+            <tr>
+              <td>Fase 3: CI validation</td>
+              <td>~4h</td>
+              <td>0 inconsistencias de specs en producción</td>
+            </tr>
+            <tr>
+              <td>Fase 4: Activación IA</td>
+              <td>Integrado</td>
+              <td>Pipeline de agentes 3× más efectivo</td>
+            </tr>
+            <tr class="total">
+              <td>Total inversión inicial</td>
+              <td>~74h</td>
+              <td class="roi-highlight">Payback estimado: &lt;2 sprints</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:1.25rem;margin-top:1.5rem;">
+          <p style="font-size:.82rem;color:#34d399;font-weight:600;margin-bottom:.4rem;">El efecto compuesto</p>
+          <p style="font-size:.85rem;">A diferencia de un refactor puntual, los specs <strong>crecen con el tiempo</strong>. Cada feature nueva deposita conocimiento. El coste de contexto no aumenta aunque el codebase crezca.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider-dark" style="margin:3rem 0;" />
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;text-align:center;">
+      <div>
+        <div style="font-size:2.5rem;font-weight:800;color:var(--emerald);">-70%</div>
+        <div style="font-size:.85rem;color:rgba(255,255,255,.5);">tiempo de reconstrucción de contexto por tarea</div>
+      </div>
+      <div>
+        <div style="font-size:2.5rem;font-weight:800;color:var(--blue-light);">~0</div>
+        <div style="font-size:.85rem;color:rgba(255,255,255,.5);">bugs por reglas de negocio no documentadas en módulos con specs</div>
+      </div>
+      <div>
+        <div style="font-size:2.5rem;font-weight:800;color:#a78bfa;">&lt;2</div>
+        <div style="font-size:.85rem;color:rgba(255,255,255,.5);">sprints para recuperar la inversión inicial</div>
+      </div>
+      <div>
+        <div style="font-size:2.5rem;font-weight:800;color:#fbbf24;">∞</div>
+        <div style="font-size:.85rem;color:rgba(255,255,255,.5);">el valor del conocimiento crece con cada feature nueva</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section style="padding:6rem 2rem;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);text-align:center;">
+  <div class="container" style="max-width:760px;">
+    <span class="section-label" style="color:var(--blue-light);">Próximos pasos</span>
+    <h2 style="color:var(--white);margin-bottom:1.25rem;">Los agentes ya están listos.<br>El conocimiento, no.</h2>
+    <p style="color:rgba(255,255,255,.55);font-size:1.05rem;line-height:1.8;max-width:56ch;margin:0 auto 2.5rem;">
+      Yiyit tiene una base técnica sólida y un pipeline de IA que ya funciona. KDD no añade complejidad — añade la capa de conocimiento que hace que todo lo demás funcione de forma predecible, repetible y sin fricción.
+    </p>
+
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2rem;text-align:left;max-width:640px;margin:0 auto 2.5rem;">
+      <p style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);margin-bottom:1.25rem;">4 pasos concretos para empezar</p>
+      <div style="display:flex;flex-direction:column;gap:.9rem;">
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:8px;background:rgba(59,130,246,.2);color:var(--blue-light);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;">1</div>
+          <p style="font-size:.9rem;color:rgba(255,255,255,.7);margin:0;">Instalar <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">kdd-toolkit</code> como plugin de Claude Code en el entorno de desarrollo del equipo</p>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:8px;background:rgba(59,130,246,.2);color:var(--blue-light);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;">2</div>
+          <p style="font-size:.9rem;color:rgba(255,255,255,.7);margin:0;">Crear los primeros 4 ADRs retroactivos (employee-v2, evaluation split, modelo de permisos, API shapes) en 2 días</p>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:8px;background:rgba(59,130,246,.2);color:var(--blue-light);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;">3</div>
+          <p style="font-size:.9rem;color:rgba(255,255,255,.7);margin:0;">Escribir <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">DOM-CAREER-PLAN-001</code> (máquina de estados + reglas de transición) como primer spec de dominio real</p>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:8px;background:rgba(59,130,246,.2);color:var(--blue-light);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;">4</div>
+          <p style="font-size:.9rem;color:rgba(255,255,255,.7);margin:0;">Usar la próxima feature de Formación como prueba end-to-end del pipeline completo con KDD activado</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+      <a href="index.html" class="btn btn-primary">Volver al inicio</a>
+      <a href="analysis.html" class="btn btn-ghost">Ver el análisis técnico</a>
+    </div>
+  </div>
+</section>
+
+<div class="page-nav-bottom">
+  <a href="analysis.html">← Análisis técnico</a>
+  <a href="index.html">Inicio →</a>
+</div>
+
+<footer>
+  <p>Propuesta preparada para Nter · Proyecto Yiyit · Mayo 2026</p>
+  <p style="margin-top:.5rem;font-size:.75rem;opacity:.5;">Análisis basado en el código real de <code>yiyit-front/</code> y <code>yiyit-back/</code> · Framework KDD — <code>spec-driven/</code></p>
+</footer>
+
+</body>
+</html>

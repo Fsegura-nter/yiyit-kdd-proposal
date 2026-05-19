@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDD: La Metodología — KDD para Yiyit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0f172a;--navy-mid:#1e293b;
+      --blue:#3b82f6;--blue-light:#60a5fa;--purple:#8b5cf6;
+      --emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;
+      --slate:#f8fafc;--text-dark:#1e293b;--text-mid:#475569;
+      --text-light:#94a3b8;--white:#ffffff;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text-dark);background:var(--white);-webkit-font-smoothing:antialiased}
+    nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-size:.9rem;font-weight:600;color:var(--white);letter-spacing:-.01em;text-decoration:none}
+    .nav-brand span{color:var(--blue)}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--white);font-weight:600}
+    @media(max-width:768px){.nav-links{display:none}}
+    section{padding:6rem 2rem}
+    .container{max-width:1100px;margin:0 auto}
+    .section-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem}
+    h2{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
+    h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+    p{color:var(--text-mid);line-height:1.75}
+    .lead{font-size:1.1rem;max-width:64ch;margin-bottom:2.5rem;color:var(--text-mid)}
+    .dark-section{background:var(--navy);color:var(--white)}
+    .dark-section p{color:rgba(255,255,255,.6)}
+    .dark-section .lead{color:rgba(255,255,255,.6)}
+    .dark-section h2,.dark-section h3{color:var(--white)}
+    .dark-section strong{color:var(--white)}
+    .card{background:var(--white);border:1px solid #e2e8f0;border-radius:16px;padding:1.75rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .card-dark{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.75rem}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+    .tag{display:inline-block;background:rgba(59,130,246,.1);color:var(--blue-light);font-size:.75rem;font-weight:600;padding:.15rem .6rem;border-radius:6px}
+    .tag-amber{background:rgba(245,158,11,.1);color:#fbbf24}
+    .tag-rose{background:rgba(244,63,94,.1);color:#fb7185}
+    .tag-emerald{background:rgba(16,185,129,.1);color:#34d399}
+    .agent-badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:.2rem .7rem;border-radius:99px;margin-bottom:.75rem;text-transform:uppercase}
+    .badge-blue{background:rgba(59,130,246,.2);color:var(--blue-light);border:1px solid rgba(59,130,246,.3)}
+    .badge-rose{background:rgba(244,63,94,.2);color:#fb7185;border:1px solid rgba(244,63,94,.3)}
+    .badge-slate{background:rgba(100,116,139,.2);color:#94a3b8;border:1px solid rgba(100,116,139,.3)}
+    .divider-dark{border:none;border-top:1px solid rgba(255,255,255,.08);margin:2.5rem 0}
+    footer{background:var(--navy);color:rgba(255,255,255,.3);text-align:center;padding:3rem 2rem;font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+    .page-nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:2rem;background:var(--navy);border-top:1px solid rgba(255,255,255,.06)}
+    .page-nav-bottom a{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+    .page-nav-bottom a:hover{color:var(--white)}
+    /* PAGE HERO */
+    .page-hero{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(59,130,246,.12) 0%,transparent 70%);pointer-events:none}
+    .hero-tag{display:inline-block;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue-light);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:99px;margin-bottom:1.25rem}
+    .page-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-.03em;color:var(--white);max-width:22ch;margin:.5rem auto .75rem}
+    .page-hero .sub{color:rgba(255,255,255,.55);max-width:52ch;margin:0 auto;font-size:.95rem;line-height:1.7}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Yiyit <span>×</span> KDD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="methodology.html" class="active">KDD</a></li>
+    <li><a href="agents.html">Agentes</a></li>
+    <li><a href="analysis.html">Análisis</a></li>
+    <li><a href="roadmap.html">Hoja de ruta</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-tag">La Metodología</div>
+  <h1>Knowledge-Driven Development</h1>
+  <p class="sub">Un framework que convierte el conocimiento de tu equipo en especificaciones estructuradas, versionadas en Git, y usadas como contexto por agentes de IA en cada tarea de desarrollo.</p>
+</div>
+
+<!-- TRES PILARES -->
+<section class="dark-section">
+  <div class="container">
+    <span class="section-label" style="color:var(--blue-light)">Los Fundamentos</span>
+    <h2>Tres pilares, un objetivo:<br>el conocimiento que trabaja</h2>
+    <p class="lead">KDD no es una herramienta ni un framework de código. Es una metodología que cambia cómo el equipo captura y usa lo que sabe.</p>
+
+    <div class="grid-3">
+      <div class="card-dark">
+        <div style="font-size:1.5rem;margin-bottom:.75rem;">📐</div>
+        <h3>Spec-Driven</h3>
+        <p>Todo el conocimiento del dominio se formaliza en <em>specs</em>: archivos Markdown con frontmatter YAML que viven en el mismo repositorio que el código. No es documentación aparte — es documentación versionada junto al código que describe.</p>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:1.5rem;margin-bottom:.75rem;">🌱</div>
+        <h3>Evolutivo</h3>
+        <p>Cada feature no solo entrega código, también entrega conocimiento. Los specs se actualizan, se crean ADRs, las reglas de negocio descubiertas durante la implementación quedan documentadas para siempre.</p>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:1.5rem;margin-bottom:.75rem;">⚙️</div>
+        <h3>Agnóstico</h3>
+        <p>Los agentes de IA reciben los specs como contexto activado antes de generar código. La IA no adivina el dominio: lo lee directamente desde las especificaciones antes de cada tarea.</p>
+      </div>
+    </div>
+
+    <hr class="divider-dark" style="margin-top:3rem;" />
+
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:2rem;margin-top:2rem;">
+      <h3 style="margin-bottom:.75rem;">¿Por qué "Knowledge-Driven"?</h3>
+      <p style="max-width:72ch;">Porque el recurso escaso en el desarrollo moderno no es la capacidad de generar código — con IA eso está resuelto. El recurso escaso es el <strong>conocimiento correcto sobre el dominio</strong>. KDD hace que ese conocimiento sea el input explícito de cada decisión técnica, no una suposición implícita.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARTEFACTOS -->
+<section>
+  <div class="container">
+    <span class="section-label">Los Artefactos</span>
+    <h2>Tres tipos de especificaciones,<br>cada uno con su ciclo de vida</h2>
+    <p class="lead">KDD organiza el conocimiento en tres ejes distintos. No todos los artefactos son iguales: algunos persisten para siempre, otros guían una feature concreta y se archivan al terminar.</p>
+
+    <div class="grid-3" style="margin-bottom:3rem;">
+      <div class="card" style="border-top:3px solid var(--blue);">
+        <div class="agent-badge badge-blue" style="border:none;background:rgba(59,130,246,.08);color:var(--blue);">Conocimiento</div>
+        <h3>Knowledge Artifacts</h3>
+        <p style="margin-bottom:1.25rem;">Persisten indefinidamente. Capturan lo que la organización sabe sobre arquitectura, dominio, producto y features. Nunca se eliminan — solo se deprecan cuando una decisión queda obsoleta.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span class="tag" style="background:rgba(124,58,237,.08);color:#7c3aed;">ARCH</span>
+          <span class="tag" style="background:rgba(2,132,199,.08);color:#0284c7;">DOM</span>
+          <span class="tag" style="background:rgba(5,150,105,.08);color:#059669;">PROD</span>
+          <span class="tag" style="background:rgba(217,119,6,.08);color:#d97706;">FEAT</span>
+        </div>
+        <ul style="margin-top:1.25rem;list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">ARCH</strong> — Decisiones de arquitectura</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">DOM</strong> — Reglas del dominio de negocio</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">PROD</strong> — Producto: visión, usuarios, contexto</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">FEAT</strong> — Features: contrato de comportamiento</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--rose);">
+        <div class="agent-badge badge-rose" style="border:none;background:rgba(244,63,94,.08);color:var(--rose);">Trabajo</div>
+        <h3>Work Artifacts</h3>
+        <p style="margin-bottom:1.25rem;">Efímeros, con ciclo de vida propio. Guían una feature de principio a fin: desde la especificación inicial hasta las tareas concretas de implementación. Se archivan al completarse.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span class="tag tag-rose">WRK-SPEC</span>
+          <span class="tag tag-rose">WRK-PLAN</span>
+          <span class="tag tag-rose">WRK-TASK</span>
+        </div>
+        <ul style="margin-top:1.25rem;list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">WRK-SPEC</strong> — Especificación de la feature</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">WRK-PLAN</strong> — Plan de implementación</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">WRK-TASK</strong> — Tarea atómica de desarrollo</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--text-light);">
+        <div class="agent-badge badge-slate" style="border:none;background:rgba(100,116,139,.08);color:var(--text-mid);">Gobernanza</div>
+        <h3>Governance Artifacts</h3>
+        <p style="margin-bottom:1.25rem;">Puente entre conocimiento y trabajo. Documentan decisiones, propuestas formales y reglas del sistema. Garantizan que las decisiones técnicas queden razonadas, no solo implementadas.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span class="tag tag-amber">ADR</span>
+          <span class="tag tag-amber">RFC</span>
+          <span class="tag tag-amber">RULE</span>
+        </div>
+        <ul style="margin-top:1.25rem;list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">ADR</strong> — Architecture Decision Record</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">RFC</strong> — Propuesta de cambio formal</li>
+          <li style="font-size:.82rem;color:var(--text-mid);padding-left:.75rem;border-left:2px solid #e2e8f0;"><strong style="color:var(--text-dark);">RULE</strong> — Regla aplicable automatizable</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:var(--slate);border-radius:16px;padding:2rem;">
+      <p style="font-size:.82rem;font-weight:600;color:var(--text-dark);margin-bottom:.75rem;">ID de artefacto: el formato</p>
+      <p style="font-size:.875rem;">Los IDs siguen el patrón <code style="background:#e2e8f0;padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">TIPO-ÁREA-NNN</code>. Por ejemplo: <code style="background:#e2e8f0;padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">DOM-CAREER-PLAN-001</code> para el dominio del plan de carrera, <code style="background:#e2e8f0;padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">ARCH-PERMISSIONS-001</code> para la arquitectura de permisos, o <code style="background:#e2e8f0;padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">WRK-SPEC-042</code> para la especificación de trabajo de una feature. Este sistema permite referencias cruzadas entre specs y análisis de impacto automatizado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLUJO -->
+<section class="dark-section">
+  <div class="container">
+    <span class="section-label" style="color:var(--blue-light)">El Flujo</span>
+    <h2>Una feature, cuatro fases.<br>El conocimiento crece en cada una.</h2>
+    <p class="lead">KDD no añade pasos al proceso de desarrollo. Lo que añade es visibilidad: en cada fase se sabe exactamente qué restricciones existen y dónde está documentada cada decisión.</p>
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:stretch;">
+      <div style="flex:1;min-width:190px;padding:1.5rem;background:rgba(59,130,246,.08);border-radius:14px;border:1px solid rgba(59,130,246,.2);">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--blue-light);margin-bottom:.6rem;letter-spacing:.05em;">1 · Specify</div>
+        <h3 style="font-size:1rem;margin-bottom:.5rem;">El contexto, primero</h3>
+        <p style="font-size:.83rem;">El WRK-SPEC declara qué Knowledge Artifacts activa: qué reglas de dominio aplican, qué decisiones de arquitectura hay que respetar. El equipo sabe exactamente qué restricciones existen antes de diseñar.</p>
+      </div>
+      <div style="font-size:1.2rem;color:rgba(255,255,255,.2);align-self:center;flex-shrink:0;">→</div>
+      <div style="flex:1;min-width:190px;padding:1.5rem;background:rgba(139,92,246,.08);border-radius:14px;border:1px solid rgba(139,92,246,.2);">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#a78bfa;margin-bottom:.6rem;letter-spacing:.05em;">2 · Plan</div>
+        <h3 style="font-size:1rem;margin-bottom:.5rem;">Descomposición informada</h3>
+        <p style="font-size:.83rem;">El WRK-PLAN hereda las restricciones del WRK-SPEC. Descompone la feature en WRK-TASKs atómicas, cada una independientemente testeable y con su contexto de specs ya declarado.</p>
+      </div>
+      <div style="font-size:1.2rem;color:rgba(255,255,255,.2);align-self:center;flex-shrink:0;">→</div>
+      <div style="flex:1;min-width:190px;padding:1.5rem;background:rgba(245,158,11,.08);border-radius:14px;border:1px solid rgba(245,158,11,.2);">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#fbbf24;margin-bottom:.6rem;letter-spacing:.05em;">3 · Implement</div>
+        <h3 style="font-size:1rem;margin-bottom:.5rem;">IA con contexto real</h3>
+        <p style="font-size:.83rem;">Cada WRK-TASK llega al agente de IA con su contexto de specs activado (<code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;">/kdd:spec-activate</code>). El agente no adivina el dominio: lo lee. El código es correcto desde la primera generación.</p>
+      </div>
+      <div style="font-size:1.2rem;color:rgba(255,255,255,.2);align-self:center;flex-shrink:0;">→</div>
+      <div style="flex:1;min-width:190px;padding:1.5rem;background:rgba(16,185,129,.08);border-radius:14px;border:1px solid rgba(16,185,129,.2);">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:#34d399;margin-bottom:.6rem;letter-spacing:.05em;">4 · Consolidate</div>
+        <h3 style="font-size:1rem;margin-bottom:.5rem;">El conocimiento crece</h3>
+        <p style="font-size:.83rem;">Al terminar la feature, <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;">/kdd:spec-consolidate</code> extrae el conocimiento descubierto durante la implementación, actualiza specs y genera ADRs. La base de conocimiento crece con cada feature.</p>
+      </div>
+    </div>
+
+    <hr class="divider-dark" style="margin:3rem 0;" />
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+      <div>
+        <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.75rem;">Cinco niveles de adopción</div>
+        <p style="font-size:.83rem;">KDD se adopta de forma incremental. Cada nivel entrega valor independiente. No hay "big bang".</p>
+      </div>
+      <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:1rem;">
+        <div style="font-size:.7rem;font-weight:700;color:#34d399;text-transform:uppercase;margin-bottom:.3rem;">L1 · Document</div>
+        <p style="font-size:.8rem;">Specs en Markdown + YAML en Git. El conocimiento existe, es buscable y está versionado.</p>
+      </div>
+      <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:10px;padding:1rem;">
+        <div style="font-size:.7rem;font-weight:700;color:var(--blue-light);text-transform:uppercase;margin-bottom:.3rem;">L2 · Validate</div>
+        <p style="font-size:.8rem;">spec-graph en CI. Las inconsistencias se detectan antes del merge, no en producción.</p>
+      </div>
+      <div style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:1rem;">
+        <div style="font-size:.7rem;font-weight:700;color:#a78bfa;text-transform:uppercase;margin-bottom:.3rem;">L4 · Generate</div>
+        <p style="font-size:.8rem;">Los agentes de IA consumen specs como contexto. Código correcto desde la primera generación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-nav-bottom">
+  <a href="index.html">← Inicio</a>
+  <a href="agents.html">Agentes de IA →</a>
+</div>
+
+<footer>
+  <p>Propuesta preparada para Nter · Proyecto Yiyit · Mayo 2026</p>
+</footer>
+
+</body>
+</html>

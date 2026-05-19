@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis Técnico — KDD para Yiyit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0f172a;--navy-mid:#1e293b;
+      --blue:#3b82f6;--blue-light:#60a5fa;--purple:#8b5cf6;
+      --emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;
+      --slate:#f8fafc;--text-dark:#1e293b;--text-mid:#475569;
+      --text-light:#94a3b8;--white:#ffffff;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--white);background:var(--navy);-webkit-font-smoothing:antialiased}
+    nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-size:.9rem;font-weight:600;color:var(--white);letter-spacing:-.01em;text-decoration:none}
+    .nav-brand span{color:var(--blue)}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--white);font-weight:600}
+    @media(max-width:768px){.nav-links{display:none}}
+    section{padding:6rem 2rem}
+    .container{max-width:1100px;margin:0 auto}
+    .section-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-light);margin-bottom:.75rem}
+    h2{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem;color:var(--white)}
+    h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:.5rem;color:var(--white)}
+    p{color:rgba(255,255,255,.6);line-height:1.75}
+    .lead{font-size:1.05rem;max-width:64ch;margin-bottom:2.5rem;color:rgba(255,255,255,.6)}
+    /* CODE */
+    .code-block{background:#0d1926;border-radius:12px;padding:1.25rem 1.5rem;font-family:'Menlo','Consolas',monospace;font-size:.82rem;line-height:1.7;color:#94a3b8;overflow-x:auto;margin:1rem 0;border:1px solid rgba(255,255,255,.06)}
+    .code-block .cm{color:#4b5563;font-style:italic}
+    .code-block .kw{color:#60a5fa}
+    .code-block .st{color:#a3e635}
+    .code-block .nm{color:#f59e0b}
+    .code-block .hi{background:rgba(244,63,94,.15);border-left:3px solid #f43f5e;padding-left:.5rem;display:block;margin-left:-.5rem;padding-left:.5rem}
+    .code-caption{font-size:.75rem;color:rgba(255,255,255,.3);margin-top:-.5rem;margin-bottom:1.5rem}
+    /* SYMPTOM */
+    .symptom-block{margin-bottom:2.75rem}
+    .symptom-title{display:flex;align-items:center;gap:.75rem;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.75rem}
+    .symptom-num{width:28px;height:28px;border-radius:8px;background:rgba(244,63,94,.2);color:#fb7185;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    /* BEFORE/AFTER */
+    .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+    @media(max-width:640px){.ba-grid{grid-template-columns:1fr}}
+    .ba-card{border-radius:14px;padding:1.5rem}
+    .ba-before{background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.2)}
+    .ba-after{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2)}
+    .ba-head{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+    .ba-before .ba-head{color:#fb7185}
+    .ba-after .ba-head{color:#34d399}
+    .ba-list{list-style:none}
+    .ba-list li{font-size:.85rem;color:rgba(255,255,255,.6);padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:.6rem}
+    .ba-before .ba-list li::before{content:'✕';color:#fb7185;flex-shrink:0}
+    .ba-after .ba-list li::before{content:'✓';color:#34d399;flex-shrink:0}
+    /* PROBLEM ITEMS */
+    .problem-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.75rem}
+    .problem-num{min-width:32px;height:32px;border-radius:8px;background:rgba(244,63,94,.12);color:#fb7185;font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .problem-item strong{color:var(--white)}
+    .problem-item p{font-size:.875rem;margin-top:.35rem;color:rgba(255,255,255,.55)}
+    /* METRICS */
+    .metrics-row{display:flex;gap:1.25rem;flex-wrap:wrap;margin:2rem 0}
+    .metric-chip{display:flex;flex-direction:column;gap:.2rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1rem 1.5rem}
+    .metric-chip .val{font-size:1.75rem;font-weight:800;color:var(--white);line-height:1}
+    .metric-chip .lbl{font-size:.72rem;color:rgba(255,255,255,.35)}
+    /* TAGS */
+    .tag{display:inline-block;background:rgba(59,130,246,.1);color:var(--blue-light);font-size:.75rem;font-weight:600;padding:.15rem .6rem;border-radius:6px}
+    .tag-amber{background:rgba(245,158,11,.1);color:#fbbf24}
+    /* MISC */
+    .divider-dark{border:none;border-top:1px solid rgba(255,255,255,.08);margin:2.5rem 0}
+    .highlight-dark{background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(139,92,246,.1));border:1px solid rgba(59,130,246,.2);border-radius:16px;padding:2rem;margin:2rem 0}
+    .section-divider{background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:1.5rem 2rem;text-align:center}
+    footer{background:rgba(0,0,0,.3);color:rgba(255,255,255,.3);text-align:center;padding:3rem 2rem;font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+    .page-nav-bottom{display:flex;justify-content:space-between;align-items:center;padding:2rem;background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.06)}
+    .page-nav-bottom a{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+    .page-nav-bottom a:hover{color:var(--white)}
+    /* PAGE HERO */
+    .page-hero{padding:5rem 2rem 4rem;text-align:center;position:relative;border-bottom:1px solid rgba(255,255,255,.06)}
+    .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(59,130,246,.1) 0%,transparent 70%);pointer-events:none}
+    .hero-tag{display:inline-block;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue-light);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:99px;margin-bottom:1.25rem}
+    .page-hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-.03em;color:var(--white);max-width:22ch;margin:.5rem auto .75rem}
+    .page-hero .sub{color:rgba(255,255,255,.5);max-width:56ch;margin:0 auto;font-size:.95rem;line-height:1.7}
+    /* SECTION TABS */
+    .section-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+    .section-tab{font-size:.78rem;font-weight:600;padding:.4rem 1rem;border-radius:8px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.07)}
+    .section-tab.active-tab{background:rgba(59,130,246,.15);color:var(--blue-light);border-color:rgba(59,130,246,.3)}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Yiyit <span>×</span> KDD</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="methodology.html">KDD</a></li>
+    <li><a href="agents.html">Agentes</a></li>
+    <li><a href="analysis.html" class="active">Análisis</a></li>
+    <li><a href="roadmap.html">Hoja de ruta</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-tag">Evidencia Real</div>
+  <h1>El código habla.<br>Esto es lo que dice.</h1>
+  <p class="sub">Los fragmentos de código en esta página son reales, extraídos directamente de <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:4px;">yiyit-front/</code> y <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:4px;">yiyit-back/</code>. No son hipotéticos.</p>
+</div>
+
+<!-- FRONTEND -->
+<section id="frontend" style="padding:5rem 2rem;">
+  <div class="container">
+    <div class="section-tabs">
+      <span class="section-tab active-tab">Frontend — yiyit-front</span>
+      <a href="#backend" style="text-decoration:none;"><span class="section-tab">Backend — yiyit-back ↓</span></a>
+    </div>
+
+    <span class="section-label">Análisis · Frontend</span>
+    <h2>yiyit-front: 22 módulos,<br>el conocimiento invisible</h2>
+
+    <div class="metrics-row">
+      <div class="metric-chip"><div class="val">22</div><div class="lbl">módulos activos</div></div>
+      <div class="metric-chip"><div class="val">362</div><div class="lbl">componentes Angular</div></div>
+      <div class="metric-chip"><div class="val">85</div><div class="lbl">servicios</div></div>
+      <div class="metric-chip"><div class="val">57</div><div class="lbl">modelos/interfaces</div></div>
+      <div class="metric-chip"><div class="val" style="color:#fb7185;">0</div><div class="lbl">specs de dominio</div></div>
+    </div>
+
+    <h3 style="margin-bottom:.5rem;">Síntomas reales en el código</h3>
+    <p style="font-size:.88rem;margin-bottom:2rem;">Los siguientes fragmentos son código real. No son hipotéticos ni inventados para la presentación.</p>
+
+    <div class="symptom-block">
+      <div class="symptom-title">
+        <span class="symptom-num">1</span>
+        Bug documentado como comentario en producción
+      </div>
+      <div class="code-block">
+<span class="cm">// This URL is not correct, it is not a delete.</span>
+<span class="hi">public getGoogleDrive(idUser: <span class="nm">number</span>): Observable&lt;<span class="nm">any</span>&gt; {</span>
+<span class="hi">  <span class="kw">return</span> this._api.get(</span>
+<span class="hi">    <span class="st">`${this.employeesUrl}/${idUser}${this.deleteObjetiveUrl}`</span></span>
+<span class="hi">  );</span>
+<span class="hi">}</span></div>
+      <p class="code-caption">careerplan.service.ts — Una URL incorrecta documentada como comentario. Ningún desarrollador nuevo puede saber si ya se corrigió o es deliberado.</p>
+    </div>
+
+    <div class="symptom-block">
+      <div class="symptom-title">
+        <span class="symptom-num">2</span>
+        Regla de negocio de la API duplicada en 5+ servicios
+      </div>
+      <div class="code-block">
+<span class="cm">// careerplan.service.ts — mismo patrón defensivo en múltiples servicios</span>
+getBusinessUgs(): Observable&lt;BusinessUgOption[]&gt; {
+  <span class="kw">return</span> this._api.get(this.businessUgUrl).pipe(
+    map((response: ApiResponse&lt;BusinessUgOption[]&gt; | BusinessUgOption[]) <span class="kw">=&gt;</span> {
+<span class="hi">      if (Array.isArray(response)) return response;</span>
+<span class="hi">      return Array.isArray(response?.content) ? response.content : [];</span>
+    })
+  );
+}</div>
+      <p class="code-caption">La API devuelve a veces un array directo, otras veces <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">{content: [...]}</code>. Sin un DOM spec que documente esta inconsistencia, cada desarrollador la descubre y resuelve por su cuenta.</p>
+    </div>
+
+    <div class="symptom-block">
+      <div class="symptom-title">
+        <span class="symptom-num">3</span>
+        Estados de dominio embebidos en strings de traducción i18n
+      </div>
+      <div class="code-block">
+<span class="kw">export enum</span> <span class="nm">StatusType</span> {
+  APPROVAL         = <span class="st">'Aprobar'</span>,
+<span class="hi">  PENDING          = <span class="st">'statusType.Pendiente'</span>,   <span class="cm">// clave i18n en el enum de dominio</span></span>
+<span class="hi">  COMPLETE         = <span class="st">'statusType.Completa'</span>,</span>
+<span class="hi">  INPROCESS        = <span class="st">'statusType.En proceso'</span>,</span>
+  IMPROVEMENT      = <span class="st">'statusType.Añadir mejoras'</span>
+}</div>
+      <p class="code-caption">career-plan.model.ts — Las claves de traducción i18n están embebidas en el enum de estados del dominio. El ciclo de vida del Career Plan Objective (9 estados, reglas de transición válidas entre ellos) no existe en ningún documento.</p>
+    </div>
+
+    <div class="symptom-block">
+      <div class="symptom-title">
+        <span class="symptom-num">4</span>
+        Dos versiones del mismo módulo coexistiendo sin ADR
+      </div>
+      <p style="font-size:.88rem;max-width:72ch;">El repo contiene <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:4px;font-size:.83rem;">features/employee</code> y <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:4px;font-size:.83rem;">features/employee-v2</code> coexistiendo. También <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:4px;font-size:.83rem;">evaluation</code> y <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:4px;font-size:.83rem;">evaluation-management</code>. Ningún ADR explica qué falló en la primera versión, cuándo se depreca, ni qué no debe replicarse en la nueva.</p>
+    </div>
+
+    <hr class="divider-dark" />
+
+    <h3 style="margin-bottom:1.25rem;">Impacto concreto de KDD en el día a día</h3>
+    <div class="ba-grid">
+      <div class="ba-card ba-before">
+        <div class="ba-head">Sin KDD · Hoy</div>
+        <ul class="ba-list">
+          <li>Dev recibe tarea: "Añadir filtro por prioridad en listado de objetivos"</li>
+          <li>Lee 600+ líneas de careerplan.service.ts para entender el patrón de filtros</li>
+          <li>Pregunta a un colega: ¿el endpoint de prioridades devuelve array o <code style="background:rgba(0,0,0,.25);padding:.1rem .3rem;border-radius:4px;">{content:[]}</code>?</li>
+          <li>Implementa. En producción falla porque ese endpoint es inconsistente</li>
+          <li>Fix a posteriori + PR de corrección</li>
+          <li style="font-weight:700;color:#fb7185;">Tiempo total: 3–4 horas + fix en producción</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after">
+        <div class="ba-head">Con KDD · Objetivo</div>
+        <ul class="ba-list">
+          <li>WRK-TASK activa: <code style="background:rgba(0,0,0,.25);padding:.1rem .3rem;border-radius:4px;">DOM-CAREER-PLAN-001</code>, <code style="background:rgba(0,0,0,.25);padding:.1rem .3rem;border-radius:4px;">DOM-API-SHAPES-001</code></li>
+          <li>El agente ya sabe: ciclo de vida de objetivos, inconsistencia de shapes en la API</li>
+          <li>El agente genera código defensivo correcto desde el primer intento</li>
+          <li>Dev revisa, aprueba, merge</li>
+          <li>Ninguna pregunta al colega, ningún fix posterior</li>
+          <li style="font-weight:700;color:#34d399;">Tiempo total: 45 minutos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-dark" style="margin-top:2.5rem;">
+      <h3 style="margin-bottom:1rem;">Specs prioritarios para Frontend</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;">
+        <div>
+          <div class="tag tag-amber" style="margin-bottom:.5rem;">ADR</div>
+          <p style="font-size:.82rem;">Por qué existe <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">employee-v2</code> y cuándo se depreca <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">employee</code></p>
+        </div>
+        <div>
+          <div class="tag" style="margin-bottom:.5rem;">DOM</div>
+          <p style="font-size:.82rem;">Ciclo de vida completo del Career Plan Objective: 9 estados, transiciones válidas, quién puede hacer cada transición</p>
+        </div>
+        <div>
+          <div class="tag" style="margin-bottom:.5rem;">DOM</div>
+          <p style="font-size:.82rem;">Inconsistencia de shapes en la API: cuándo devuelve array plano y cuándo <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">{content:[]}</code></p>
+        </div>
+        <div>
+          <div class="tag" style="margin-bottom:.5rem;">ARCH</div>
+          <p style="font-size:.82rem;">Modelo de permisos: formato <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">section.permission</code>, jerarquía, cómo funciona <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;">checkPermissions</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.12),transparent);margin:0 2rem;"></div>
+
+<!-- BACKEND -->
+<section id="backend" style="padding:5rem 2rem;">
+  <div class="container">
+    <div class="section-tabs">
+      <a href="#frontend" style="text-decoration:none;"><span class="section-tab">Frontend — yiyit-front ↑</span></a>
+      <span class="section-tab active-tab">Backend — yiyit-back</span>
+    </div>
+
+    <span class="section-label">Análisis · Backend</span>
+    <h2>yiyit-back: 2.269 archivos,<br>1 fichero de "documentación"</h2>
+
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:3rem;">
+      <div style="flex:1;min-width:280px;">
+        <p class="lead">El backend de Yiyit está bien construido: arquitectura hexagonal consistente, MapStruct, Hibernate Envers, seguridad con Spring Security. El problema es diferente: toda la inteligencia de dominio vive en un único archivo de 1.078 líneas.</p>
+      </div>
+      <div style="flex:0 0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+          <div><div style="font-size:1.75rem;font-weight:800;color:var(--white);">2,269</div><div style="font-size:.72rem;color:rgba(255,255,255,.35);">archivos Java</div></div>
+          <div><div style="font-size:1.75rem;font-weight:800;color:var(--white);">78</div><div style="font-size:.72rem;color:rgba(255,255,255,.35);">submódulos employees</div></div>
+          <div><div style="font-size:1.75rem;font-weight:800;color:#fb7185;">1,078</div><div style="font-size:.72rem;color:rgba(255,255,255,.35);">líneas en Constants.java</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#0d1926;border-radius:16px;padding:2rem;margin-bottom:3rem;border:1px solid rgba(255,255,255,.06);">
+      <p style="font-size:.78rem;color:rgba(255,255,255,.3);font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:1rem;">Constants.java — El "spec" actual del backend (fragmento real)</p>
+      <div class="code-block" style="margin:0;">
+<span class="cm">// Career Plan — 7 IDs de estado hardcodeados como enteros de BD</span>
+<span class="kw">public static final</span> Integer SIN_CAMBIOS_ID_CAREER_PLAN_STATUS  = <span class="nm">1</span>;
+<span class="kw">public static final</span> Integer EN_PROCESO_ID_CAREER_PLAN_STATUS     = <span class="nm">2</span>;
+<span class="kw">public static final</span> Integer ENVIADO_AL_TC_ID_CAREER_PLAN_STATUS  = <span class="nm">3</span>;
+<span class="kw">public static final</span> Integer DEVUELTO_MENTOR_ID_CAREER_PLAN_STATUS = <span class="nm">4</span>;
+<span class="kw">public static final</span> Integer VALIDADO_ID_CAREER_PLAN_STATUS        = <span class="nm">5</span>;
+
+<span class="cm">// Objective Status — ambigüedad entre dos constantes de "revisión"</span>
+<span class="hi"><span class="kw">public static final</span> Integer ID_STATUS_REVIEW             = <span class="nm">2</span>;   <span class="cm">// ¿qué es "Review"?</span></span>
+<span class="hi"><span class="kw">public static final</span> Integer ID_STATUS_PENDING_T0_REVIEW   = <span class="nm">4</span>;   <span class="cm">// typo: "T0" en vez de "TO"</span></span>
+
+<span class="cm">// Reglas de negocio como strings de error — sin documentar</span>
+<span class="kw">public static final</span> String ERROR_MENTOR_ONLY_PENDING_TO_IN_PROGRESS =
+    <span class="st">"Como mentor, solo tienes permiso para pasar la propuesta de Pendiente " +</span>
+    <span class="st">"(No iniciada) a En curso. Intentado: %s → %s"</span>;
+
+<span class="cm">// 25+ roles y permisos — ninguno documentado</span>
+<span class="kw">public static final</span> String SUPERADMIN_USER   = <span class="st">"'USER.SUPERADMIN'"</span>;
+<span class="kw">public static final</span> String TECH_COORDINATOR  = <span class="st">"'USER.TECH_COORDINATOR'"</span>;
+<span class="kw">public static final</span> String CAREER_PLAN_READ  = <span class="st">"'CAREER_PLAN.READ'"</span>;
+<span class="cm">// ... 20 constantes más de roles, MQTT topics, URLs de SharePoint, plantillas de email</span></div>
+    </div>
+
+    <h3 style="margin-bottom:1.5rem;">Lo que Constants.java revela</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-bottom:2rem;">
+      <div>
+        <div class="problem-item">
+          <div class="problem-num">1</div>
+          <div>
+            <strong>IDs de BD hardcodeados en código</strong>
+            <p><code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">ID_STATUS_REVIEW = 2</code> y <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">ID_STATUS_PENDING_T0_REVIEW = 4</code> son registros de base de datos expuestos como constantes Java. Cualquier migración que cambie esos IDs rompe silenciosamente la aplicación.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">2</div>
+          <div>
+            <strong>Máquinas de estados sin documentar</strong>
+            <p>El Career Plan tiene 7 estados, el Career Plan Objective tiene al menos 9, y el proceso de reclutamiento tiene 10 fases. Las transiciones válidas entre estados existen solo en la lógica del servicio Java — sin ninguna representación documental.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">3</div>
+          <div>
+            <strong>Modelo de permisos dual sin documentar</strong>
+            <p>Los controladores usan tanto <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">hasAnyAuthority()</code> como <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">hasRole()</code> con reglas distintas. La diferencia entre roles y authorities, y cuándo usar cada uno, no está escrita en ningún sitio.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="problem-item">
+          <div class="problem-num">4</div>
+          <div>
+            <strong>6 integraciones externas sin ARCH spec</strong>
+            <p>SharePoint (Microsoft Graph), Google Drive, MQTT, Google OAuth, Hibernate Envers y generación de PDF/Excel. Cada integración tiene sus propias reglas, límites y flujos de error — ninguno documentado. Cada dev que toca una integración la redescubre.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-num">5</div>
+          <div>
+            <strong>6+ tablas para el módulo "formación"</strong>
+            <p><code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">formation</code>, <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">formation_employee</code>, <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">formation_employee_exam</code>, <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:4px;font-size:.8rem;color:#94a3b8;">formation_participants</code>… Sin un DOM spec que explique por qué existe esta estructura, cada dev que toca el módulo reconstruye el modelo mental desde cero.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider-dark" />
+
+    <h3 style="margin-bottom:1.25rem;">Impacto concreto en backend</h3>
+    <div class="ba-grid">
+      <div class="ba-card ba-before">
+        <div class="ba-head">Sin KDD · Hoy</div>
+        <ul class="ba-list">
+          <li>Dev añade una nueva transición de estado al Career Plan Objective</li>
+          <li>Localiza los IDs válidos en Constants.java, el servicio y el repositorio</li>
+          <li>No sabe cuántos roles pueden hacer esta transición — los comprueba uno a uno en los controladores</li>
+          <li>Introduce un bug: el estado del plan padre no se recalcula porque esa regla solo existe en un método privado</li>
+          <li>El bug llega a producción antes de que alguien lo detecte</li>
+          <li style="font-weight:700;color:#fb7185;">Tiempo: 1 día + bug en producción</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after">
+        <div class="ba-head">Con KDD · Objetivo</div>
+        <ul class="ba-list">
+          <li>WRK-TASK activa: <code style="background:rgba(0,0,0,.25);padding:.1rem .3rem;border-radius:4px;">DOM-CAREER-PLAN-STATE-001</code>, <code style="background:rgba(0,0,0,.25);padding:.1rem .3rem;border-radius:4px;">ARCH-PERMISSIONS-001</code></li>
+          <li>El spec documenta las transiciones válidas, los roles que las ejecutan, y que cambiar el estado del objetivo recalcula el estado del plan padre</li>
+          <li>Forge genera el código de la nueva transición con todas las validaciones correctas</li>
+          <li>Finally genera el escenario de prueba exacto para esa transición</li>
+          <li style="font-weight:700;color:#34d399;">Tiempo: 2 horas · 0 bugs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-nav-bottom">
+  <a href="agents.html">← Agentes de IA</a>
+  <a href="roadmap.html">Hoja de ruta →</a>
+</div>
+
+<footer>
+  <p>Propuesta preparada para Nter · Proyecto Yiyit · Mayo 2026</p>
+</footer>
+
+</body>
+</html>

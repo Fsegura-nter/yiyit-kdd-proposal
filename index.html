@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDD para Yiyit — Propuesta de Modernización con IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0f172a;--navy-mid:#1e293b;
+      --blue:#3b82f6;--blue-light:#60a5fa;--purple:#8b5cf6;
+      --emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;
+      --slate:#f8fafc;--text-dark:#1e293b;--text-mid:#475569;
+      --text-light:#94a3b8;--white:#ffffff;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text-dark);background:var(--white);-webkit-font-smoothing:antialiased}
+    nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-size:.9rem;font-weight:600;color:var(--white);letter-spacing:-.01em;text-decoration:none}
+    .nav-brand span{color:var(--blue)}
+    .nav-links{display:flex;gap:1.5rem;list-style:none}
+    .nav-links a{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--white);font-weight:600}
+    @media(max-width:768px){.nav-links{display:none}}
+    section{padding:6rem 2rem}
+    .container{max-width:1100px;margin:0 auto}
+    .section-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem}
+    h2{font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
+    h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+    p{color:var(--text-mid);line-height:1.75}
+    .lead{font-size:1.1rem;max-width:64ch;margin-bottom:2.5rem;color:var(--text-mid)}
+    .card{background:var(--white);border:1px solid #e2e8f0;border-radius:16px;padding:1.75rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+    .icon-blue{background:rgba(59,130,246,.1)}.icon-amber{background:rgba(245,158,11,.1)}.icon-rose{background:rgba(244,63,94,.1)}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .btn{display:inline-block;padding:.75rem 2rem;border-radius:10px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s}
+    .btn-primary{background:var(--blue);color:var(--white)}
+    .btn-primary:hover{background:#2563eb;transform:translateY(-1px)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);background:transparent}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.4);color:var(--white)}
+    .cta-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+    .highlight-box{background:linear-gradient(135deg,rgba(59,130,246,.06),rgba(139,92,246,.06));border:1px solid rgba(59,130,246,.15);border-radius:16px;padding:2rem;margin:2rem 0}
+    .kpi-row{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+    .kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.25rem 1.75rem;min-width:140px;text-align:center}
+    .kpi-value{font-size:2.25rem;font-weight:800;color:var(--white);line-height:1}
+    .kpi-value span{color:var(--blue-light)}
+    .kpi-label{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.35rem;font-weight:500}
+    footer{background:var(--navy);color:rgba(255,255,255,.3);text-align:center;padding:3rem 2rem;font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+    /* PAGE NAV CARDS */
+    .page-card{background:var(--white);border:1px solid #e2e8f0;border-radius:16px;padding:1.75rem;text-decoration:none;display:block;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:all .2s}
+    .page-card:hover{border-color:#bfdbfe;box-shadow:0 4px 16px rgba(59,130,246,.1);transform:translateY(-2px)}
+    .page-card-icon{font-size:1.5rem;margin-bottom:.75rem}
+    .page-card h3{font-size:1rem;color:var(--text-dark);margin-bottom:.4rem}
+    .page-card p{font-size:.85rem;color:var(--text-mid);margin-bottom:1rem}
+    .page-card-link{font-size:.82rem;font-weight:600;color:var(--blue)}
+    /* HERO */
+    #hero{min-height:100vh;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(59,130,246,.15) 0%,transparent 70%);pointer-events:none}
+    .hero-tag{display:inline-block;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--blue-light);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:99px;margin-bottom:1.5rem}
+    #hero h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--white);max-width:16ch;margin:0 auto .5rem}
+    #hero h1 em{font-style:normal;color:var(--blue-light)}
+    .hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,.55);max-width:52ch;margin:1rem auto 3rem;font-weight:400;line-height:1.7}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">Yiyit <span>×</span> KDD</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="methodology.html">KDD</a></li>
+    <li><a href="agents.html">Agentes</a></li>
+    <li><a href="analysis.html">Análisis</a></li>
+    <li><a href="roadmap.html">Hoja de ruta</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Propuesta Técnica · Mayo 2026</div>
+  <h1>Yiyit con <em>IA de verdad</em></h1>
+  <p class="hero-sub">Cómo convertir el conocimiento tácito del equipo en un activo duradero, y hacer que la IA lo aplique en cada tarea de desarrollo.</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-value">2<span>,269</span></div><div class="kpi-label">Archivos Java en backend</div></div>
+    <div class="kpi"><div class="kpi-value">362</div><div class="kpi-label">Componentes Angular</div></div>
+    <div class="kpi"><div class="kpi-value">8</div><div class="kpi-label">Agentes IA ya construidos</div></div>
+    <div class="kpi"><div class="kpi-value"><span>~</span>0</div><div class="kpi-label">Specs de conocimiento hoy</div></div>
+  </div>
+  <div class="cta-row">
+    <a href="#problema" class="btn btn-primary">Ver el diagnóstico</a>
+    <a href="methodology.html" class="btn btn-ghost">Qué es KDD →</a>
+  </div>
+</section>
+
+<!-- EL PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <span class="section-label">El Diagnóstico</span>
+    <h2>El conocimiento existe.<br>No está en ningún sitio.</h2>
+    <p class="lead">Yiyit tiene un equipo técnico sólido y un código bien estructurado. El problema no es la calidad del código: es que el razonamiento detrás de ese código vive solo en las cabezas de quienes lo escribieron.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon icon-rose">🔥</div>
+        <h3>Contexto que se pierde</h3>
+        <p>Cada nueva feature requiere reconstruir mentalmente el dominio desde cero: ¿cuáles son los estados válidos? ¿quién puede hacer qué? ¿por qué este endpoint funciona así?</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-amber">⚡</div>
+        <h3>Errores que se repiten</h3>
+        <p>Las reglas de negocio no escritas se implementan mal dos veces. El mismo patrón defensivo se duplica en cinco servicios. Una decisión de arquitectura se contradice en el siguiente módulo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">🤖</div>
+        <h3>IA sin fundamento</h3>
+        <p>Los asistentes de código generan código técnicamente correcto pero que viola las reglas del dominio. Sin contexto explícito, la IA adivina. Y adivinar en producción tiene coste.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:3rem;">
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start;">
+        <div style="flex:1;min-width:200px;">
+          <p style="font-size:.85rem;font-weight:700;color:var(--text-dark);margin-bottom:.5rem;">¿Cuánto tiempo cuesta esto?</p>
+          <p style="font-size:.875rem;">Un desarrollador que recibe una tarea en un módulo desconocido invierte entre 1,5 y 3 horas en reconstruir el contexto antes de escribir la primera línea de código útil. Eso es tiempo que no aparece en ningún tracker.</p>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <p style="font-size:.85rem;font-weight:700;color:var(--text-dark);margin-bottom:.5rem;">¿Qué lo soluciona?</p>
+          <p style="font-size:.875rem;">Que el conocimiento esté <strong style="color:var(--text-dark);">escrito, versionado y accesible</strong>, tanto para el equipo humano como para los agentes de IA. Eso es exactamente lo que propone KDD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORAR -->
+<section style="background:var(--slate);padding:5rem 2rem;">
+  <div class="container">
+    <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:1.5rem;">Explorar la propuesta completa</p>
+    <div class="grid-4">
+      <a href="methodology.html" class="page-card">
+        <div class="page-card-icon">📐</div>
+        <h3>KDD: La metodología</h3>
+        <p>Qué es Knowledge-Driven Development, sus tres pilares, los tipos de artefactos y cómo convierte el conocimiento en contexto para la IA.</p>
+        <div class="page-card-link">Ver metodología →</div>
+      </a>
+      <a href="agents.html" class="page-card">
+        <div class="page-card-icon">🤖</div>
+        <h3>El pipeline de IA</h3>
+        <p>Los 8 agentes ya construidos en Yiyit: quién es Clara, quién es Pixel, qué hace Forge y cómo colaboran para procesar cada feature desde el PRD hasta las tareas en Treyit.</p>
+        <div class="page-card-link">Ver agentes →</div>
+      </a>
+      <a href="analysis.html" class="page-card">
+        <div class="page-card-icon">🔍</div>
+        <h3>Análisis técnico</h3>
+        <p>Evidencia real del código de yiyit-front y yiyit-back: dónde duele hoy, qué síntomas son visibles en el código, y qué cambiaría con KDD activado.</p>
+        <div class="page-card-link">Ver análisis →</div>
+      </a>
+      <a href="roadmap.html" class="page-card">
+        <div class="page-card-icon">🗺️</div>
+        <h3>Hoja de ruta y ROI</h3>
+        <p>Plan de adopción en 4 fases (8 semanas), lo que ya está construido, inversión estimada y retorno esperado por sprint.</p>
+        <div class="page-card-link">Ver plan →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Propuesta preparada para Nter · Proyecto Yiyit · Mayo 2026</p>
+  <p style="margin-top:.5rem;font-size:.75rem;opacity:.5;">Análisis basado en el código real de <code>yiyit-front/</code> y <code>yiyit-back/</code> · Framework KDD — <code>spec-driven/</code></p>
+</footer>
+
+</body>
+</html>
